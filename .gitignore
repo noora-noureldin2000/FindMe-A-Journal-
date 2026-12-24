@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# App / cache / outputs
+.cache/
+outputs/
+*.pdf
+~$*.docx
+
+# Local secrets and overrides
+.env
+.streamlit/secrets.toml
+*.local.csv
