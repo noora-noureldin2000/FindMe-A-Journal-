@@ -83,6 +83,26 @@ def test_enrich_indexing_offline_does_not_call_network(monkeypatch):
     assert indexing.unverified_databases(cand) == ["PubMed/MEDLINE", "DOAJ"]
 
 
+def test_disable_verify_indexing_skips_all_live_checks(monkeypatch):
+    def fail(*args, **kwargs):
+        raise AssertionError("network should not be called")
+
+    monkeypatch.setattr(indexing.ncbi, "lookup_medline", fail)
+    monkeypatch.setattr(indexing.doaj, "lookup_issn", fail)
+    monkeypatch.setattr(indexing.elsevier, "lookup_scopus", fail)
+    cand = _candidate(indexing={
+        "pubmed": {"status": "unknown", "evidence": "", "url": ""},
+        "scopus": {"status": "unknown", "evidence": "", "url": ""},
+        "wos": {"status": "unknown", "evidence": "", "url": ""},
+        "doaj": {"status": "unknown", "evidence": "", "url": ""},
+        "openalex": {"status": "unknown", "evidence": "", "url": ""},
+    })
+    indexing.enrich_indexing(cand, live=True, verify_indexing=False)
+    assert cand.indexing["pubmed"]["status"] == "unknown"
+    assert cand.indexing["scopus"]["status"] == "unknown"
+    assert cand.indexing["doaj"]["status"] == "unknown"
+
+
 def test_pmc_preserved_when_nlm_says_listed_not_indexed(monkeypatch):
     cand = _candidate()
     cand.indexing["pubmed"] = {"status": "verified_pmc", "evidence": "PubMed/PMC (not MEDLINE)", "url": ""}

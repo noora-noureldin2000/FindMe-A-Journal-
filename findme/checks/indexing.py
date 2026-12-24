@@ -83,7 +83,7 @@ def enrich_indexing(
         if not indexing[db].get("url"):
             indexing[db]["url"] = candidate.links.get(link_key, "")
 
-    if not live:
+    if not live or not verify_indexing:
         return candidate
 
     # --- DOAJ: free, authoritative for OA/APC and editorial transparency ---
