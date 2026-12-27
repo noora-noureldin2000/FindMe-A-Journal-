@@ -7,7 +7,19 @@ Give FindMe a manuscript **title + abstract**, and it will:
 3. **Check indexing** against PubMed/MEDLINE (NLM Catalog), DOAJ, optional Scopus API, and Web of Science (curated/manual).
 4. **Screen for predatory-journal red flags** — metadata signals plus optional journal-website scanning, with a full manual checklist.
 5. **Generate one Word report (.docx) per manuscript** with **4 best-fit journal recommendations**, shortlist comparison, cost table, submission ladder, notes, sources, and Think.Check.Submit / Beall’s / editorial-board checklist.
-6. **Run in a Streamlit UI** (single paper or batch CSV/JSON, one DOCX per paper, ZIP download), ready to deploy on Streamlit Community Cloud.
+6. **Use the browser app** — a static GitHub Pages edition (`docs/`) that runs the full pipeline client-side (single paper or batch CSV/JSON, one DOCX per paper, ZIP download) with no server required. The Streamlit UI (`app.py`) and CLI remain available for local use.
+
+### Live GitHub Pages edition
+
+**🌐 <https://noora-noureldin2000.github.io/FindMe-A-Journal-/>**
+
+The GitHub Pages version is a self-contained static site in `docs/` (vanilla HTML/CSS/JS, no build step, no CDN dependencies):
+
+- Runs discovery (OpenAlex), indexing checks (DOAJ, NLM Catalog/PubMed, optional Elsevier Scopus) and TF-IDF scoring **directly in the browser** — the same free APIs all send CORS headers.
+- Generates the Word report **client-side** (no Python server) and supports batch ZIP downloads.
+- Works offline using only the bundled curated catalog.
+- API keys and manuscripts stay in the browser; keys are never stored or committed. In live mode the title/abstract terms are sent to OpenAlex and ISSNs to DOAJ/NLM; use offline mode if text must not leave the machine.
+- Website red-flag scanning is best-effort: many publisher sites block browser cross-origin requests, so metadata screening always runs and the manual checklist remains essential.
 
 ---
 
@@ -52,9 +64,31 @@ python -m findme.cli --title "..." --abstract "..." --overrides examples/metrics
 
 Reports are saved to `outputs/` by default. Batch mode produces one DOCX per manuscript.
 
+### Preview the GitHub Pages site locally
+
+```bash
+# serve the static site (do not open docs/index.html via file://)
+python -m http.server 8000 -d docs
+# then open http://localhost:8000
+```
+
 ---
 
-## Deploy to Streamlit Community Cloud
+## Deploy to GitHub Pages
+
+The static edition lives in `docs/` and needs no build:
+
+1. Push this repo to GitHub (`main` branch).
+2. In the repository: **Settings → Pages → Build and deployment**.
+3. Set **Source** to **Deploy from a branch**.
+4. Choose branch **`main`** and folder **`/docs`**, then **Save**.
+5. GitHub publishes the site at <https://noora-noureldin2000.github.io/FindMe-A-Journal-/> (usually within 1–2 minutes).
+
+No secrets, server, database or workflow are needed for the static site. If you update `data/seed_journals.json`, copy it to `docs/seed_journals.json` so the browser app uses the same curated catalog.
+
+---
+
+## Deploy to Streamlit Community Cloud (optional)
 
 1. Push this repo to GitHub (`D:\GitHub\FindMe(A Journal)`).
 2. Go to <https://share.streamlit.io/> → **New app** → choose the repo and branch.
@@ -184,7 +218,17 @@ Styled after the Journal Options Report format (navy/green, Calibri, comparison 
 
 ```text
 FindMe(A Journal)/
-├── app.py                      # Streamlit UI
+├── app.py                      # Streamlit UI (local / Streamlit Cloud)
+├── docs/                       # Static GitHub Pages edition (browser app)
+│   ├── index.html              # UI shell
+│   ├── assets/
+│   │   ├── styles.css          # responsive styling
+│   │   ├── engine.js           # text matching, scoring, API clients, pipeline
+│   │   ├── docx.js             # client-side DOCX + ZIP writer (report)
+│   │   └── app.js              # UI controller (single, batch, settings)
+│   ├── seed_journals.json      # copy of data/seed_journals.json
+│   ├── favicon.svg
+│   └── .nojekyll
 ├── findme/
 │   ├── cli.py                  # CLI
 │   ├── pipeline.py             # discovery → checks → ranking → report

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FindMe — Journal Fit Finder</title>
+  <meta name="description" content="FindMe — a scope-first, transparent journal fit finder for researchers: discover candidate journals, compare indexing, fees, speed and predatory-journal signals, and download a Word report.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-mark" aria-hidden="true">🧭</div>
+      <div>
+        <h1>FindMe — Journal Fit Finder</h1>
+        <p>Find the right home for your paper: scope-first journal discovery, transparent comparison, indexing checks, predatory-journal screening, and a ready Word report with four best-fit options per manuscript.</p>
+        <div class="hero-badges" aria-label="Key features">
+          <span>Scope-first scoring</span>
+          <span>Live OpenAlex · DOAJ · NLM checks</span>
+          <span>Runs in your browser</span>
+          <span>Free &amp; private by default</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Search settings">
+      <div class="sidebar-head">
+        <h2>⚙️ Search settings</h2>
+        <button type="button" class="link-btn mobile-only" id="toggle-sidebar" aria-expanded="true" aria-controls="sidebar-body">Hide settings</button>
+      </div>
+      <div id="sidebar-body">
+        <div class="field">
+          <label for="mode">Data mode</label>
+          <select id="mode">
+            <option value="live">Live discovery + verification</option>
+            <option value="offline">Offline curated catalog only</option>
+          </select>
+          <p class="hint">Live mode queries OpenAlex for similar recent articles and checks DOAJ/NLM in your browser. Offline mode uses only the bundled curated catalog.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="budget">APC budget (USD)</label>
+            <input id="budget" type="number" min="0" max="50000" step="100" value="2500" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="max-journals">Recommendations</label>
+            <input id="max-journals" type="number" min="1" max="8" step="1" value="4" inputmode="numeric">
+          </div>
+        </div>
+        <p class="hint">APC is scored against this budget. Use 0 for a zero-APC preference, or 2500–4000 for typical OA options.</p>
+
+        <div class="field">
+          <label for="preset">Scoring preset</label>
+          <select id="preset">
+            <option value="balanced">Balanced (scope 40%, indexing 20%, cost 15%)</option>
+            <option value="cost_first">Cost-first (scope 35%, cost 30%, indexing 15%)</option>
+            <option value="scope_first">Scope-first (scope 55%)</option>
+            <option value="speed_first">Speed-first (scope 35%, speed 25%)</option>
+            <option value="indexing_first">Indexing-first (scope 35%, indexing 30%)</option>
+          </select>
+        </div>
+
+        <fieldset class="field checks">
+          <legend>Required indexing (filter)</legend>
+          <label><input type="checkbox" name="required-indexing" value="pubmed"> PubMed / MEDLINE</label>
+          <label><input type="checkbox" name="required-indexing" value="scopus"> Scopus</label>
+          <label><input type="checkbox" name="required-indexing" value="wos"> Web of Science</label>
+          <label><input type="checkbox" name="required-indexing" value="doaj"> DOAJ</label>
+          <p class="hint">Unverified required indexes are kept with a warning unless strict mode is on; verified-negative journals are excluded.</p>
+        </fieldset>
+
+        <label class="checkline"><input id="strict-indexing" type="checkbox"> Strict indexing filter</label>
+        <p class="hint">If on, only journals whose required index is verified are kept. Without API keys this can remove live discoveries.</p>
+
+        <details class="side-details" open>
+          <summary>Verification &amp; screening</summary>
+          <label class="checkline"><input id="verify-indexing" type="checkbox" checked> Verify indexing live (NLM catalog, DOAJ, Scopus if key)</label>
+          <label class="checkline"><input id="scan-websites" type="checkbox"> Scan journal websites for red-flag phrases</label>
+          <p class="hint">Browser security (CORS) blocks many journal sites; metadata screening always runs. Website scanning works when a site allows cross-origin requests.</p>
+          <label class="checkline"><input id="exclude-high-risk" type="checkbox" checked> Exclude high predatory-screen risk</label>
+        </details>
+
+        <details class="side-details">
+          <summary>Active scoring weights</summary>
+          <div id="weights-display" class="weights"></div>
+        </details>
+
+        <details class="side-details">
+          <summary>Manual metrics overrides (CSV)</summary>
+          <p class="hint">Optional: upload verified JIF/CiteScore/quartile/indexing rows keyed by ISSN. Your values override live/seed data.</p>
+          <input id="overrides-upload" type="file" accept=".csv,text/csv">
+          <div id="overrides-status" class="status-line" role="status"></div>
+          <button type="button" class="btn btn-small" id="download-overrides-template">⬇️ Overrides CSV template</button>
+        </details>
+
+        <details class="side-details">
+          <summary>API keys &amp; cache</summary>
+          <div class="field">
+            <label for="contact-email">Contact email (polite API use)</label>
+            <input id="contact-email" type="email" placeholder="you@example.com" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="openalex-key">OpenAlex API key</label>
+            <input id="openalex-key" type="password" placeholder="Optional" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="ncbi-key">NCBI API key</label>
+            <input id="ncbi-key" type="password" placeholder="Optional" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="elsevier-key">Elsevier Scopus key</label>
+            <input id="elsevier-key" type="password" placeholder="Optional; browser CORS may block" autocomplete="off">
+          </div>
+          <p class="hint">Keys stay in this browser tab only (never stored or sent anywhere except the matching API). Without keys, OpenAlex uses its small shared free budget and Scopus is a manual check.</p>
+          <button type="button" class="btn btn-small" id="clear-cache">Clear local API cache</button>
+        </details>
+      </div>
+    </aside>
+
+    <main id="main">
+      <div id="app-banner" class="banner" role="status" hidden></div>
+
+      <nav class="tabs" role="tablist" aria-label="FindMe sections">
+        <button type="button" class="tab active" role="tab" id="tab-btn-find" aria-selected="true" aria-controls="tab-find">🔎 Find journals</button>
+        <button type="button" class="tab" role="tab" id="tab-btn-batch" aria-selected="false" aria-controls="tab-batch">📚 Batch reports</button>
+        <button type="button" class="tab" role="tab" id="tab-btn-guide" aria-selected="false" aria-controls="tab-guide">🛡️ Scoring &amp; checks</button>
+      </nav>
+
+      <!-- ============ FIND ============ -->
+      <section id="tab-find" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-find">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>1. Describe one manuscript</h2>
+              <p class="sub">Enter the title and abstract. FindMe discovers similar recent articles, scores journals on scope, indexing, cost, speed, transparency and language, checks predatory signals, and builds a four-journal Word report.</p>
+            </div>
+            <div class="sample-buttons">
+              <span class="hint">Try a sample:</span>
+              <button type="button" class="btn btn-small" data-sample="history">History</button>
+              <button type="button" class="btn btn-small" data-sample="pharmacy">Pharmacy</button>
+            </div>
+          </div>
+
+          <form id="single-form" novalidate>
+            <div class="field">
+              <label for="ms-title">Manuscript title <span class="req">*</span></label>
+              <input id="ms-title" type="text" placeholder="e.g. Medication adherence among Iraqi adults with type 2 diabetes…" required>
+            </div>
+            <div class="field">
+              <label for="ms-abstract">Abstract <span class="req">*</span></label>
+              <textarea id="ms-abstract" rows="8" placeholder="Paste the full abstract (background, methods, results, conclusion)…" required></textarea>
+            </div>
+            <div class="field-grid three">
+              <div class="field">
+                <label for="ms-author">Author / prepared for</label>
+                <input id="ms-author" type="text" placeholder="Optional">
+              </div>
+              <div class="field">
+                <label for="ms-field">Field / focus</label>
+                <input id="ms-field" type="text" placeholder="Optional, e.g. medical education">
+              </div>
+              <div class="field">
+                <label for="ms-keywords">Keywords (comma-separated)</label>
+                <input id="ms-keywords" type="text" placeholder="Optional">
+              </div>
+            </div>
+            <div class="field-grid two">
+              <div class="field">
+                <label for="ms-language">Manuscript language</label>
+                <select id="ms-language">
+                  <option value="en">English</option>
+                  <option value="ar">Arabic</option>
+                  <option value="fr">French</option>
+                  <option value="es">Spanish</option>
+                  <option value="tr">Turkish</option>
+                  <option value="de">German</option>
+                  <option value="pt">Portuguese</option>
+                  <option value="id">Indonesian</option>
+                  <option value="ms">Malay</option>
+                  <option value="ur">Urdu</option>
+                  <option value="fa">Persian</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ms-notes">Notes (optional)</label>
+                <input id="ms-notes" type="text" placeholder="e.g. target is a Q3/Q4 journal with no APC">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="single-submit">🔍 Find &amp; compare journals</button>
+              <button type="button" class="btn" id="single-clear">Clear</button>
+            </div>
+          </form>
+
+          <div id="single-progress" class="progress-box" hidden aria-live="polite">
+            <div class="progress-top">
+              <span id="single-progress-label">Working…</span>
+              <span id="single-progress-pct">0%</span>
+            </div>
+            <div class="progress-track"><div id="single-progress-bar" class="progress-fill"></div></div>
+            <p class="hint" id="single-progress-detail"></p>
+          </div>
+          <div id="single-error" class="alert alert-error" hidden role="alert"></div>
+        </div>
+
+        <div id="single-results" aria-live="polite"></div>
+      </section>
+
+      <!-- ============ BATCH ============ -->
+      <section id="tab-batch" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-batch" hidden>
+        <div class="card">
+          <h2>2. Batch: one Word report per manuscript</h2>
+          <p class="sub">Upload a CSV or JSON file with one row/object per paper. Each paper gets its own DOCX report in a ZIP, plus individual downloads. Limit: 25 manuscripts per run.</p>
+          <div class="row gap wrap">
+            <button type="button" class="btn" id="download-batch-template">⬇️ CSV template</button>
+            <button type="button" class="btn" id="download-overrides-template-2">⬇️ Overrides CSV template</button>
+          </div>
+          <div class="field" style="margin-top:1rem">
+            <label for="batch-upload">Upload manuscripts (CSV or JSON)</label>
+            <input id="batch-upload" type="file" accept=".csv,.json,text/csv,application/json">
+          </div>
+          <div id="batch-file-status" class="status-line" role="status"></div>
+          <div id="batch-preview" class="table-wrap"></div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="batch-run" disabled>📚 Generate one report per manuscript</button>
+          </div>
+          <div id="batch-progress" class="progress-box" hidden aria-live="polite">
+            <div class="progress-top">
+              <span id="batch-progress-label">Working…</span>
+              <span id="batch-progress-pct">0%</span>
+            </div>
+            <div class="progress-track"><div id="batch-progress-bar" class="progress-fill"></div></div>
+            <p class="hint" id="batch-progress-detail"></p>
+          </div>
+          <div id="batch-error" class="alert alert-error" hidden role="alert"></div>
+        </div>
+        <div id="batch-results" aria-live="polite"></div>
+      </section>
+
+      <!-- ============ GUIDE ============ -->
+      <section id="tab-guide" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-guide" hidden>
+        <div class="card">
+          <h2>3. How journals are compared and checked</h2>
+          <div class="two-col">
+            <div>
+              <h3>The six criteria</h3>
+              <ol class="rich-list">
+                <li><strong>Scope</strong> — similarity of your title/abstract to journal scope, keywords/topics and recent matched articles. Read the latest three issues’ <em>titles</em> before submitting; Aims &amp; Scope pages are marketing too.</li>
+                <li><strong>Indexing</strong> — PubMed/MEDLINE (NLM Catalog), Scopus, Web of Science, DOAJ; verified by ISSN where an API exists, otherwise flagged manual.</li>
+                <li><strong>Acceptance / selectivity</strong> — low acceptance means selective, not automatically the right home; accepting everything is a red flag, not a benefit.</li>
+                <li><strong>Review time</strong> — receive-to-accept timelines where published; treated as estimates, never guarantees.</li>
+                <li><strong>APC</strong> — mandatory article processing charge compared with your budget; USD 0 / subscription routes are preferred.</li>
+                <li><strong>Audience</strong> — language and readership fit; translation-required venues are penalised and flagged.</li>
+              </ol>
+              <h3>Scoring weights (balanced preset)</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Criterion</th><th>Weight</th></tr></thead>
+                  <tbody>
+                    <tr><td>Scope</td><td>40%</td></tr>
+                    <tr><td>Indexing</td><td>20%</td></tr>
+                    <tr><td>Cost</td><td>15%</td></tr>
+                    <tr><td>Speed</td><td>10%</td></tr>
+                    <tr><td>Transparency</td><td>10%</td></tr>
+                    <tr><td>Language</td><td>5%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h3>Can I trust a “free” journal?</h3>
+              <p class="muted">Legitimate journals have clear peer review with timelines, named editors with verifiable affiliations, verifiable indexing, physical contact details and fees disclosed up front. Long queues at free journals are normal; prepare the next journal’s formatting while waiting, but never submit simultaneously. FindMe also drops journals with no meaningful scope overlap (score &lt; 10/100) so cheap but irrelevant venues cannot rank on cost alone.</p>
+            </div>
+            <div>
+              <h3>Predatory-journal pre-submission checklist</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Check</th><th>How</th><th>Link</th></tr></thead>
+                  <tbody id="checklist-body"></tbody>
+                </table>
+              </div>
+              <h3>Red flags — run if you see them</h3>
+              <ul class="rich-list">
+                <li>“Guaranteed publication within 72 hours”</li>
+                <li>“No revisions needed / we accept all papers”</li>
+                <li>Unsolicited email inviting you to publish or join an editorial board</li>
+                <li>Impact factor on the website but not in Clarivate JCR</li>
+                <li>Journal name one letter away from a reputable title</li>
+                <li>Gmail/free-provider email, no physical address, hidden fees, typos, fake metrics</li>
+              </ul>
+              <div class="alert alert-info">Rule: if an offer sounds too good to be true, something is wrong. Run <a href="https://thinkchecksubmit.org/" target="_blank" rel="noopener">Think.Check.Submit</a> before paying any fee.</div>
+            </div>
+          </div>
+
+          <hr>
+          <h3>Data sources &amp; honest limitations</h3>
+          <ul class="rich-list">
+            <li><strong>OpenAlex</strong> (free): similar-work discovery, journal identity, OpenAlex metrics; the free daily budget is small without <code>OPENALEX_API_KEY</code>.</li>
+            <li><strong>DOAJ</strong>: open-access status, APC, languages, editorial links.</li>
+            <li><strong>NLM Catalog / NCBI E-utilities</strong>: current MEDLINE indexing status (Y = indexed; N = listed but not MEDLINE).</li>
+            <li><strong>Scopus</strong>: automatic only with <code>ELSEVIER_API_KEY</code> and if the browser is allowed by CORS; otherwise a manual Scopus Sources check link. <strong>Web of Science/JIF</strong>: no free public API — check Clarivate MJL/JCR or upload an override CSV from your institutional access.</li>
+            <li><strong>Automated predatory screening is advisory</strong>, not a verdict. Website scans can miss context and many sites block browser requests; always complete the manual checklist.</li>
+            <li><strong>Privacy</strong>: manuscripts stay in your browser. In live mode, the title/abstract terms are sent as search queries to OpenAlex, and ISSNs are sent to DOAJ/NLM for checks. Use offline mode if the text should not leave your machine.</li>
+          </ul>
+          <div class="alert alert-warn">Metrics, fees, indexing and quartiles change. Verify every detail on official publisher, Scopus, Clarivate and NLM pages before submission.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>FindMe — Research-to-Journal Fit Finder · Static GitHub Pages edition · Automated screening is decision support, not a verdict.</p>
+    <p><a href="https://github.com/noora-noureldin2000/FindMe-A-Journal-" target="_blank" rel="noopener">Source code on GitHub</a></p>
+  </footer>
+
+  <script src="assets/engine.js"></script>
+  <script src="assets/docx.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

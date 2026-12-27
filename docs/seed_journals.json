@@ -1,0 +1,495 @@
+{
+  "version": "2026-12-24",
+  "note": "Curated seed journals verified against publisher pages, Scopus/NLM/DOAJ records and earlier journal-options reports. Metrics are provided for demonstration/fallback; always re-verify before submission. Users can override any metric with a CSV upload.",
+  "journals": [
+    {
+      "key": "al-abhath",
+      "name": "Al-Abhath",
+      "issn": "0002-3973",
+      "eissn": "2589-997X",
+      "publisher": "Brill / American University of Beirut",
+      "homepage": "https://brill.com/view/journals/alab/alab-overview.xml",
+      "scope": "Publishes history, sociology, economy, culture, literature and religious studies of the Arab world and Middle East, including social and economic history. Bilingual Arabic/English journal with essay-length articles and a subscription route without mandatory APC.",
+      "subjects": ["Middle Eastern Studies", "History", "Social and Economic History", "Literature"],
+      "keywords": ["Arab world", "Middle East", "social history", "economic history", "sociology", "culture", "Islam", "Arabic literature", "history of mentalities"],
+      "languages": ["Arabic", "English"],
+      "apc_usd": 0,
+      "apc_note": "No mandatory APC on the subscription route; optional Brill Open OA is a separate fee.",
+      "is_oa": false,
+      "metrics": {
+        "jif": null,
+        "citescore": 0.3,
+        "citescore_year": 2025,
+        "scopus_quartiles": "Q3 History; Q3 Literature & Literary Theory; Q3 Language & Linguistics; Q4 Linguistics & Language",
+        "sjr": 0.112,
+        "sjr_quartiles": "SJR 2025: 0.112"
+      },
+      "indexing": {
+        "pubmed": {"status": "not_found", "evidence": "Not found in NLM Catalog for this ISSN."},
+        "scopus": {"status": "verified", "evidence": "Scopus active; coverage from 2019."},
+        "wos": {"status": "not_found", "evidence": "Not in Web of Science Core Collection."},
+        "doaj": {"status": "not_found", "evidence": "Not listed in DOAJ."}
+      },
+      "acceptance_rate": "Not published",
+      "review_time": "Annual volume; no published median. Plan for a slow cycle (often 6–9+ months).",
+      "review_days": 240,
+      "last_verified": "2026-12-18",
+      "links": {
+        "author_instructions": "https://brill.com/view/journals/alab/alab-overview.xml",
+        "scopus": "https://www.scopus.com/sources.uri?issn=0002-3973",
+        "wos": "https://mjl.clarivate.com/search-results?issn=0002-3973",
+        "nlm": "https://www.ncbi.nlm.nih.gov/nlmcatalog/?term=0002-3973",
+        "doaj": "https://doaj.org/search/journals?source=%7B%22query%22%3A%7B%22query_string%22%3A%7B%22query%22%3A%220002-3973%22%7D%7D%7D"
+      }
+    },
+    {
+      "key": "an-najah-humanities",
+      "name": "An-Najah University Journal for Research – B (Humanities)",
+      "issn": "1727-8449",
+      "eissn": "2311-8962",
+      "publisher": "An-Najah National University",
+      "homepage": "https://journals.najah.edu/journal/anujr-b/",
+      "scope": "Broad bilingual humanities and social-science journal publishing history, sociology, economics, education, literature and Islamic studies. Diamond open access funded by An-Najah National University; fast editorial processing.",
+      "subjects": ["Humanities", "Social Sciences", "History", "Sociology", "Islamic Studies"],
+      "keywords": ["social history", "sociology", "economics", "Islamic studies", "humanities", "history", "Palestine", "Arab world", "rural society", "values"],
+      "languages": ["Arabic", "English"],
+      "apc_usd": 0,
+      "apc_note": "No APC; diamond open access funded by the university.",
+      "is_oa": true,
+      "metrics": {
+        "jif": null,
+        "citescore": 0.9,
+        "citescore_year": 2025,
+        "scopus_quartiles": "Q3 Social Sciences (all)",
+        "sjr": 0.174,
+        "sjr_quartiles": "SJR 2025: 0.174"
+      },
+      "indexing": {
+        "pubmed": {"status": "not_found", "evidence": "Not found in NLM Catalog for this ISSN."},
+        "scopus": {"status": "verified", "evidence": "Scopus active; coverage 2019–present."},
+        "wos": {"status": "not_found", "evidence": "Not in Web of Science Core Collection."},
+        "doaj": {"status": "verified", "evidence": "Listed in DOAJ."}
+      },
+      "acceptance_rate": "~4% (journal-reported, 2026)",
+      "review_time": "First decision ~10 days; submission to acceptance ~90 days; acceptance to publication ~15 days.",
+      "review_days": 90,
+      "last_verified": "2026-12-18",
+      "links": {
+        "author_instructions": "https://journals.najah.edu/journal/anujr-b/",
+        "scopus": "https://www.scopus.com/sources.uri?issn=1727-8449",
+        "wos": "https://mjl.clarivate.com/search-results?issn=1727-8449",
+        "nlm": "https://www.ncbi.nlm.nih.gov/nlmcatalog/?term=1727-8449",
+        "doaj": "https://doaj.org/toc/2311-8962"
+      }
+    },
+    {
+      "key": "jjha",
+      "name": "Jordan Journal for History and Archaeology",
+      "issn": "1996-9546",
+      "eissn": "",
+      "publisher": "University of Jordan / Scientific Research and Innovation Support Fund",
+      "homepage": "https://jjournals.ju.edu.jo/index.php/jjha/about",
+      "scope": "Dedicated history and archaeology journal publishing in Arabic and English, with three issues per year. Covers ancient, medieval, Ottoman and modern history, including modern and contemporary Arab social, rural and cultural history.",
+      "subjects": ["History", "Archaeology", "Middle East History"],
+      "keywords": ["history", "archaeology", "Jordan", "Arab history", "Ottoman history", "modern history", "rural history", "social history", "land tenure"],
+      "languages": ["Arabic", "English"],
+      "apc_usd": 0,
+      "apc_note": "No APC. A USD 200 administrative charge applies only if the author withdraws after peer review begins.",
+      "is_oa": false,
+      "metrics": {
+        "jif": null,
+        "citescore": 0.3,
+        "citescore_year": 2025,
+        "scopus_quartiles": "Q3 History; Q3 Archaeology (arts & humanities). SJR 2025 flags Q2 in History.",
+        "sjr": 0.133,
+        "sjr_quartiles": "SJR 2025: Q2 History; Q3 Archaeology (arts & humanities)"
+      },
+      "indexing": {
+        "pubmed": {"status": "not_found", "evidence": "Not found in NLM Catalog for this ISSN."},
+        "scopus": {"status": "verified", "evidence": "Scopus active; coverage 2019–present."},
+        "wos": {"status": "not_found", "evidence": "Not in Web of Science Core Collection."},
+        "doaj": {"status": "not_found", "evidence": "Not listed in DOAJ."}
+      },
+      "acceptance_rate": "Not published",
+      "review_time": "Three issues/year (February, June, October); no published median; estimate 3–6 months.",
+      "review_days": 135,
+      "last_verified": "2026-12-18",
+      "links": {
+        "author_instructions": "https://jjournals.ju.edu.jo/index.php/jjha/about",
+        "scopus": "https://www.scopus.com/sources.uri?issn=1996-9546",
+        "wos": "https://mjl.clarivate.com/search-results?issn=1996-9546",
+        "nlm": "https://www.ncbi.nlm.nih.gov/nlmcatalog/?term=1996-9546",
+        "doaj": "https://doaj.org/search/journals?source=%7B%22query%22%3A%7B%22query_string%22%3A%7B%22query%22%3A%221996-9546%22%7D%7D%7D"
+      }
+    },
+    {
+      "key": "remmm",
+      "name": "Revue des Mondes Musulmans et de la Méditerranée (REMMM)",
+      "issn": "0997-1327",
+      "eissn": "2105-2271",
+      "publisher": "Aix-Marseille Université / CNRS IREMAM, OpenEdition Journals",
+      "homepage": "https://journals.openedition.org/remmm/",
+      "scope": "Social-science journal on the Muslim world in two series, History and Contemporary World. Covers the Maghreb and Mashriq, Ottoman and modern Middle East, Iran, Turkey, Balkans, African Islam, India and Muslim Southeast Asia. Publishes thematic dossiers plus varia/free studies.",
+      "subjects": ["Area Studies", "History", "Religious Studies", "Cultural Studies", "Sociology and Political Science"],
+      "keywords": ["Muslim world", "Middle East", "Mashriq", "Ottoman", "Syria", "social history", "economic history", "rural society", "history of mentalities", "contemporary world"],
+      "languages": ["French", "English"],
+      "apc_usd": 0,
+      "apc_note": "Diamond open access: no submission, review or publication fees (CC BY-NC-SA). Translation/editing into French or English is a separate author cost.",
+      "is_oa": true,
+      "metrics": {
+        "jif": 0.1,
+        "jif_year": 2025,
+        "jcr_quartile": "WoS ESCI (Area Studies); no JCR quartile claimed",
+        "citescore": 0.2,
+        "citescore_year": 2025,
+        "scopus_quartiles": "Q3 History (CiteScore 2025, 32nd percentile); SJR 2025: Q3 History, Religious Studies and Cultural Studies; Q4 Sociology & Political Science",
+        "sjr": 0.116,
+        "sjr_quartiles": "SJR 2025: Q3 History; Q3 Religious Studies; Q3 Cultural Studies; Q4 Sociology & Political Science"
+      },
+      "indexing": {
+        "pubmed": {"status": "listed_not_indexed", "evidence": "NLM Catalog record exists but current MEDLINE indexing status is N."},
+        "scopus": {"status": "verified", "evidence": "Scopus active."},
+        "wos": {"status": "verified_esci", "evidence": "Web of Science Core Collection: Emerging Sources Citation Index (ESCI), Area Studies; active; JIF 0.1 (2025)."},
+        "doaj": {"status": "verified", "evidence": "Listed in DOAJ; average 52 weeks submission to publication."}
+      },
+      "acceptance_rate": "Not published",
+      "review_time": "Two thematic issues per year; double-anonymous peer review; DOAJ reports average 52 weeks from submission to publication.",
+      "review_days": 365,
+      "last_verified": "2026-12-18",
+      "links": {
+        "author_instructions": "https://journals.openedition.org/remmm/3004",
+        "scopus": "https://www.scopus.com/sources.uri?issn=0997-1327",
+        "wos": "https://mjl.clarivate.com/search-results?issn=0997-1327",
+        "nlm": "https://www.ncbi.nlm.nih.gov/nlmcatalog/?term=0997-1327",
+        "doaj": "https://doaj.org/toc/2105-2271"
+      }
+    },
+    {
+      "key": "islam-arastirmalari",
+      "name": "İslam Araştırmaları Dergisi (Turkish Journal of Islamic Studies)",
+      "issn": "1301-3289",
+      "eissn": "2822-2903",
+      "publisher": "TDV İSAM",
+      "homepage": "https://dergipark.org.tr/en/pub/isad",
+      "scope": "Islamic studies journal publishing Qur'anic studies, hadith, Islamic thought, history of sects and Islamic history, edited at İSAM (TDV İslâm Ansiklopedisi). Accepts Arabic, Turkish and English.",
+      "subjects": ["Islamic Studies", "Religious Studies", "History"],
+      "keywords": ["tafsir", "Qur'anic exegesis", "hadith", "Islamic thought", "Islamic history", "Qur'an", "theology", "Nishapur", "sufism", "Islamic law"],
+      "languages": ["Arabic", "Turkish", "English"],
+      "apc_usd": 0,
+      "apc_note": "No submission or publication fee under any name.",
+      "is_oa": true,
+      "metrics": {
+        "jif": null,
+        "citescore": 0.2,
+        "citescore_year": 2025,
+        "scopus_quartiles": "Q3 History; Q3 Religious Studies; Q4 Cultural Studies",
+        "sjr": 0.109,
+        "sjr_quartiles": "SJR 2025: 0.109"
+      },
+      "indexing": {
+        "pubmed": {"status": "not_found", "evidence": "Not found in NLM Catalog for this ISSN."},
+        "scopus": {"status": "verified", "evidence": "Scopus active; coverage 2019–present."},
+        "wos": {"status": "not_found", "evidence": "Not in Web of Science Core Collection."},
+        "doaj": {"status": "not_found", "evidence": "Not listed in DOAJ."}
+      },
+      "acceptance_rate": "Not published",
+      "review_time": "First decision ~19 days; final decision ~166 days; publication ~94 days after acceptance; two issues/year.",
+      "review_days": 166,
+      "last_verified": "2026-12-18",
+      "links": {
+        "author_instructions": "https://dergipark.org.tr/en/pub/isad",
+        "scopus": "https://www.scopus.com/sources.uri?issn=1301-3289",
+        "wos": "https://mjl.clarivate.com/search-results?issn=1301-3289",
+        "nlm": "https://www.ncbi.nlm.nih.gov/nlmcatalog/?term=1301-3289",
+        "doaj": "https://doaj.org/search/journals?source=%7B%22query%22%3A%7B%22query_string%22%3A%7B%22query%22%3A%221301-3289%22%7D%7D%7D"
+      }
+    },
+    {
+      "key": "cumhuriyet-ilahiyat",
+      "name": "Cumhuriyet İlahiyat Dergisi (Cumhuriyet Theology Journal)",
+      "issn": "2528-9861",
+      "eissn": "2528-987X",
+      "publisher": "Sivas Cumhuriyet University, Faculty of Theology",
+      "homepage": "https://dergipark.org.tr/en/pub/cuid",
+      "scope": "Broad theology journal publishing tafsir, hadith, Islamic law, history of sects, philosophy and religious studies. Arabic articles are allowed up to one-third of each issue; all authors must hold a PhD for research articles.",
+      "subjects": ["Religious Studies", "Islamic Studies", "Philosophy"],
+      "keywords": ["tafsir", "Qur'anic exegesis", "hadith", "Islamic theology", "Islamic law", "philosophy", "history of sects", "kalam", "Qur'an"],
+      "languages": ["Arabic", "Turkish", "English"],
+      "apc_usd": 0,
+      "apc_note": "No APC; diamond open access. Arabic is capped at one-third of each issue and requires Turkish/English titles and abstracts.",
+      "is_oa": true,
+      "metrics": {
+        "jif": "≈0.1–0.2",
+        "jif_year": 2025,
+        "jcr_quartile": "WoS ESCI (Religion); no JCR quartile in Religion",
+        "citescore": 0.3,
+        "citescore_year": 2025,
+        "scopus_quartiles": "Q3 Religious Studies; Q3 Philosophy; Q4 Social Sciences (miscellaneous)",
+        "sjr": 0.13,
+        "sjr_quartiles": "SJR 2025: 0.130"
+      },
+      "indexing": {
+        "pubmed": {"status": "not_found", "evidence": "Not found in NLM Catalog for this ISSN."},
+        "scopus": {"status": "verified", "evidence": "Scopus active; coverage 2016–present."},
+        "wos": {"status": "verified_esci", "evidence": "Web of Science Core Collection: Emerging Sources Citation Index (ESCI), Religion; active; JIF reported ≈0.1–0.2."},
+        "doaj": {"status": "verified", "evidence": "Listed in DOAJ."}
+      },
+      "acceptance_rate": "Not published",
+      "review_time": "First decision ~11 days; final decision ~119 days; publication ~45 days after acceptance; two issues/year with short submission windows.",
+      "review_days": 119,
+      "last_verified": "2026-12-18",
+      "links": {
+        "author_instructions": "https://dergipark.org.tr/en/pub/cuid",
+        "scopus": "https://www.scopus.com/sources.uri?issn=2528-9861",
+        "wos": "https://mjl.clarivate.com/search-results?issn=2528-9861",
+        "nlm": "https://www.ncbi.nlm.nih.gov/nlmcatalog/?term=2528-9861",
+        "doaj": "https://doaj.org/toc/2528-987X"
+      }
+    },
+    {
+      "key": "islamic-studies",
+      "name": "Islamic Studies",
+      "issn": "0578-8072",
+      "eissn": "2710-5326",
+      "publisher": "Islamic Research Institute, International Islamic University Islamabad",
+      "homepage": "https://journals.iiu.edu.pk/index.php/islamicstudies/",
+      "scope": "One of the oldest Islamic-studies journals in the region (since 1962), covering Qur'anic and hadith sciences, tafsir, theology, Islamic law and Islamic history. English only; no APC.",
+      "subjects": ["Islamic Studies", "Religious Studies", "History"],
+      "keywords": ["tafsir", "Qur'anic exegesis", "hadith", "Islamic history", "theology", "Islamic law", "biographical dictionaries", "Qur'an", "Islamic thought"],
+      "languages": ["English"],
+      "apc_usd": 0,
+      "apc_note": "No APC; submission and publication are free. English only; translation/editing required for Arabic manuscripts.",
+      "is_oa": false,
+      "metrics": {
+        "jif": null,
+        "citescore": 0.4,
+        "citescore_year": 2025,
+        "scopus_quartiles": "Q3 Religious Studies; Q3 Cultural Studies; Q4 Law",
+        "sjr": 0.12,
+        "sjr_quartiles": "SJR 2025: 0.120"
+      },
+      "indexing": {
+        "pubmed": {"status": "listed_not_indexed", "evidence": "NLM Catalog record exists but current MEDLINE indexing status is N."},
+        "scopus": {"status": "verified", "evidence": "Scopus active; coverage 2019–present."},
+        "wos": {"status": "not_found", "evidence": "Not in Web of Science Core Collection."},
+        "doaj": {"status": "not_found", "evidence": "Not listed in DOAJ."}
+      },
+      "acceptance_rate": "Not published",
+      "review_time": "Quarterly; no published median; estimate 6–9 months.",
+      "review_days": 225,
+      "last_verified": "2026-12-18",
+      "links": {
+        "author_instructions": "https://journals.iiu.edu.pk/index.php/islamicstudies/",
+        "scopus": "https://www.scopus.com/sources.uri?issn=0578-8072",
+        "wos": "https://mjl.clarivate.com/search-results?issn=0578-8072",
+        "nlm": "https://www.ncbi.nlm.nih.gov/nlmcatalog/?term=0578-8072",
+        "doaj": "https://doaj.org/search/journals?source=%7B%22query%22%3A%7B%22query_string%22%3A%7B%22query%22%3A%220578-8072%22%7D%7D%7D"
+      }
+    },
+    {
+      "key": "rsap",
+      "name": "Research in Social and Administrative Pharmacy (RSAP)",
+      "issn": "1551-7411",
+      "eissn": "",
+      "publisher": "Elsevier",
+      "homepage": "https://www.sciencedirect.com/journal/research-in-social-and-administrative-pharmacy",
+      "scope": "Social and administrative pharmacy, medication-use process, adherence, prescribing, dispensing, pharmacy practice, policy and patient outcomes.",
+      "subjects": ["Pharmacy", "Pharmaceutical Science", "Health Services Research"],
+      "keywords": ["medication adherence", "adherence", "pharmacy practice", "social pharmacy", "administrative pharmacy", "medication use", "prescribing", "patient outcomes", "health services"],
+      "languages": ["English"],
+      "apc_usd": 4450,
+      "apc_note": "USD 4,450 OA APC; subscription route has no APC.",
+      "is_oa": false,
+      "metrics": {
+        "jif": 3.4,
+        "jif_year": 2025,
+        "jcr_quartile": "Q1",
+        "citescore": 7.0,
+        "citescore_year": 2025,
+        "scopus_quartiles": "Q1",
+        "sjr": 0.99
+      },
+      "indexing": {
+        "pubmed": {"status": "verified", "evidence": "Indexed in PubMed/MEDLINE (curated from reference report; verify)."},
+        "scopus": {"status": "verified", "evidence": "Indexed in Scopus (curated; verify)."},
+        "wos": {"status": "verified", "evidence": "Web of Science (curated; verify)."},
+        "doaj": {"status": "not_found", "evidence": "Not listed in DOAJ."}
+      },
+      "acceptance_rate": "Competitive (not published)",
+      "review_time": "Typically 6–10 weeks to first decision.",
+      "review_days": 56,
+      "last_verified": "2026-12-05",
+      "links": {
+        "author_instructions": "https://www.sciencedirect.com/journal/research-in-social-and-administrative-pharmacy/publish/guide-for-authors",
+        "scopus": "https://www.scopus.com/sources.uri?issn=1551-7411",
+        "wos": "https://mjl.clarivate.com/search-results?issn=1551-7411",
+        "nlm": "https://www.ncbi.nlm.nih.gov/nlmcatalog/?term=1551-7411",
+        "doaj": "https://doaj.org/"
+      }
+    },
+    {
+      "key": "bmc-hsr",
+      "name": "BMC Health Services Research",
+      "issn": "1472-6963",
+      "eissn": "",
+      "publisher": "BMC / Springer Nature",
+      "homepage": "https://bmchealthservres.biomedcentral.com/",
+      "scope": "Health policy and services research: access, quality, organisation and outcomes of care, health economics, adherence and healthcare delivery.",
+      "subjects": ["Health Policy & Services", "Public Health", "Health Services Research"],
+      "keywords": ["health services research", "health policy", "access to care", "quality of care", "outcomes", "medication adherence", "diabetes", "health systems", "health economics"],
+      "languages": ["English"],
+      "apc_usd": 3450,
+      "apc_note": "USD 3,450 OA APC; fully open access, no subscription route.",
+      "is_oa": true,
+      "metrics": {
+        "jif": 3.3,
+        "jif_year": 2025,
+        "jcr_quartile": "Q1",
+        "citescore": null,
+        "citescore_year": 2025,
+        "scopus_quartiles": "Q1",
+        "sjr": 1.1
+      },
+      "indexing": {
+        "pubmed": {"status": "verified", "evidence": "Indexed in PubMed/PMC and MEDLINE (curated from reference report; verify)."},
+        "scopus": {"status": "verified", "evidence": "Indexed in Scopus (curated; verify)."},
+        "wos": {"status": "verified", "evidence": "Web of Science SCIE (curated; verify)."},
+        "doaj": {"status": "verified", "evidence": "Listed in DOAJ."}
+      },
+      "acceptance_rate": "Not published",
+      "review_time": "Median about 190 days from submission to acceptance (PubMed-based estimate).",
+      "review_days": 190,
+      "last_verified": "2026-12-05",
+      "links": {
+        "author_instructions": "https://bmchealthservres.biomedcentral.com/submission-guidelines",
+        "scopus": "https://www.scopus.com/sources.uri?issn=1472-6963",
+        "wos": "https://mjl.clarivate.com/search-results?issn=1472-6963",
+        "nlm": "https://www.ncbi.nlm.nih.gov/nlmcatalog/?term=1472-6963",
+        "doaj": "https://doaj.org/toc/1472-6963"
+      }
+    },
+    {
+      "key": "jppp",
+      "name": "Journal of Pharmaceutical Policy and Practice (JPPP)",
+      "issn": "2052-3211",
+      "eissn": "",
+      "publisher": "Taylor & Francis",
+      "homepage": "https://www.tandfonline.com/journals/ipp20",
+      "scope": "Pharmacy practice, policy, medicines use and patient outcomes; health policy and pharmaceutical services.",
+      "subjects": ["Pharmacy", "Health Policy"],
+      "keywords": ["pharmacy practice", "pharmaceutical policy", "medicines use", "patient outcomes", "medication adherence", "health policy", "access to medicines", "pharmacy services"],
+      "languages": ["English"],
+      "apc_usd": 2390,
+      "apc_note": "Approx. USD 2,390 OA APC; fully open access.",
+      "is_oa": true,
+      "metrics": {
+        "jif": 2.6,
+        "jif_year": 2025,
+        "jcr_quartile": "Q2",
+        "citescore": 4.4,
+        "citescore_year": 2025,
+        "scopus_quartiles": "Q1",
+        "sjr": 0.74
+      },
+      "indexing": {
+        "pubmed": {"status": "verified_pmc", "evidence": "PubMed/PMC (not MEDLINE); curated from reference report."},
+        "scopus": {"status": "verified", "evidence": "Indexed in Scopus (curated; verify)."},
+        "wos": {"status": "verified", "evidence": "Web of Science JIF-listed (curated; verify)."},
+        "doaj": {"status": "verified", "evidence": "Listed in DOAJ."}
+      },
+      "acceptance_rate": "Not published",
+      "review_time": "About 8 weeks (publisher average).",
+      "review_days": 56,
+      "last_verified": "2026-12-05",
+      "links": {
+        "author_instructions": "https://www.tandfonline.com/journals/ipp20",
+        "scopus": "https://www.scopus.com/sources.uri?issn=2052-3211",
+        "wos": "https://mjl.clarivate.com/search-results?issn=2052-3211",
+        "nlm": "https://www.ncbi.nlm.nih.gov/nlmcatalog/?term=2052-3211",
+        "doaj": "https://doaj.org/toc/2052-3211"
+      }
+    },
+    {
+      "key": "ijcp",
+      "name": "International Journal of Clinical Pharmacy (IJCP)",
+      "issn": "2210-7703",
+      "eissn": "",
+      "publisher": "Springer",
+      "homepage": "https://link.springer.com/journal/11096",
+      "scope": "Clinical pharmacy, medicines use, pharmaceutical care and patient outcomes.",
+      "subjects": ["Pharmacology & Pharmacy", "Clinical Pharmacy"],
+      "keywords": ["clinical pharmacy", "pharmaceutical care", "medication adherence", "medicines use", "patient outcomes", "drug therapy", "diabetes", "pharmacotherapy"],
+      "languages": ["English"],
+      "apc_usd": 4190,
+      "apc_note": "USD 4,190 OA APC; fully open access.",
+      "is_oa": true,
+      "metrics": {
+        "jif": 3.2,
+        "jif_year": 2025,
+        "jcr_quartile": "Q2",
+        "citescore": 5.0,
+        "citescore_year": 2025,
+        "scopus_quartiles": "Q1",
+        "sjr": 0.83
+      },
+      "indexing": {
+        "pubmed": {"status": "verified", "evidence": "Indexed in PubMed/MEDLINE (curated; verify)."},
+        "scopus": {"status": "verified", "evidence": "Indexed in Scopus (curated; verify)."},
+        "wos": {"status": "verified", "evidence": "Web of Science SCIE (curated; verify)."},
+        "doaj": {"status": "not_found", "evidence": "Not listed in DOAJ."}
+      },
+      "acceptance_rate": "Not published",
+      "review_time": "Median about 70 days from submission to acceptance (PubMed-based estimate).",
+      "review_days": 70,
+      "last_verified": "2026-12-05",
+      "links": {
+        "author_instructions": "https://link.springer.com/journal/11096/submission-guidelines",
+        "scopus": "https://www.scopus.com/sources.uri?issn=2210-7703",
+        "wos": "https://mjl.clarivate.com/search-results?issn=2210-7703",
+        "nlm": "https://www.ncbi.nlm.nih.gov/nlmcatalog/?term=2210-7703",
+        "doaj": "https://doaj.org/"
+      }
+    },
+    {
+      "key": "mjms",
+      "name": "Malaysian Journal of Medical Sciences (MJMS)",
+      "issn": "1394-195X",
+      "eissn": "",
+      "publisher": "Penerbit USM",
+      "homepage": "https://mymed.usm.my/",
+      "scope": "Broad medical-sciences journal welcoming clinical and social-science research, including research from low- and middle-income countries.",
+      "subjects": ["Medicine, Research & Experimental", "Medical Sciences"],
+      "keywords": ["medical sciences", "clinical research", "social science", "low- and middle-income countries", "medication adherence", "diabetes", "health", "public health"],
+      "languages": ["English"],
+      "apc_usd": 350,
+      "apc_note": "MYR 1,000 for a USM corresponding author (standard MYR 1,500); approximate USD equivalent shown for scoring. No subscription route.",
+      "is_oa": true,
+      "metrics": {
+        "jif": 1.6,
+        "jif_year": 2025,
+        "jcr_quartile": "Q3",
+        "citescore": 2.6,
+        "citescore_year": 2025,
+        "scopus_quartiles": "Q3",
+        "sjr": 0.44
+      },
+      "indexing": {
+        "pubmed": {"status": "verified_pmc", "evidence": "PubMed/PMC but not MEDLINE; curated from reference report."},
+        "scopus": {"status": "verified", "evidence": "Indexed in Scopus (curated; verify)."},
+        "wos": {"status": "verified_esci", "evidence": "Web of Science ESCI (curated; verify)."},
+        "doaj": {"status": "verified", "evidence": "Listed in DOAJ."}
+      },
+      "acceptance_rate": "Not published",
+      "review_time": "3–5 months (journal estimate).",
+      "review_days": 120,
+      "last_verified": "2026-12-05",
+      "links": {
+        "author_instructions": "https://mymed.usm.my/",
+        "scopus": "https://www.scopus.com/sources.uri?issn=1394-195X",
+        "wos": "https://mjl.clarivate.com/search-results?issn=1394-195X",
+        "nlm": "https://www.ncbi.nlm.nih.gov/nlmcatalog/?term=1394-195X",
+        "doaj": "https://doaj.org/toc/2180-4303"
+      }
+    }
+  ]
+}
